@@ -1,34 +1,35 @@
-# 🛰️ Nexus Task - Gerenciamento de Fluxo Inteligente
+# 🛰️ Nexus Task - Intelligent Workflow Management
 
-O **Nexus Task** é um ecossistema de produtividade desenvolvido para centralizar e organizar tarefas de forma fluida. O projeto nasceu da necessidade de um controle visual ágil, unindo a robustez da lógica de back-end com uma interface moderna de front-end.
+Nexus Task is a productivity ecosystem created to centralize and organize tasks smoothly. The project was born from the need for agile visual control, combining robust back-end logic with a modern front-end interface.
 
----
+## 🛠️ Technologies and Structure
 
-## 🛠️ Tecnologias e Estrutura
-
-O projeto é dividido em dois ambientes principais para atender diferentes perfis de uso:
+The project is divided into two main environments to support different use cases:
 
 ### 1. Nexus Web (Kanban Pro)
-Uma interface visual completa baseada na metodologia Kanban (A Fazer, Fazendo, Feito).
-- **Design:** Dark Mode Premium com efeito *Glassmorphism*.
-- **Funcionalidades:** - Drag-and-drop (arrastar e soltar) nativo.
-  - Persistência em `localStorage` (os dados não somem ao atualizar).
-  - Sistema de prioridades com badges dinâmicos (Alta, Média, Baixa).
-  - Gestão de ciclo de vida (Criação e Exclusão).
+
+A complete visual interface based on the Kanban methodology (To Do, In Progress, Done).
+
+- **Design:** Premium Dark Mode with a Glassmorphism effect.
+- **Features:** Native drag-and-drop, persistence in `localStorage` so data remains after refreshing, a priority system with dynamic badges (High, Medium, Low), and lifecycle management (creation and deletion).
 
 ### 2. Nexus Console (C#)
-Uma versão minimalista e funcional para terminais.
-- **Linguagem:** C# (.NET Core).
-- **Foco:** Rapidez e simplicidade no gerenciamento via linha de comando.
 
----
+A minimal and functional terminal version.
 
-## 🚀 Como Executar
+- **Language:** C# (.NET Core).
+- **Focus:** Fast and simple command-line management.
 
-### Versão Web
-Basta abrir o arquivo `index.html` em qualquer navegador moderno ou utilizar a extensão **Live Server** no VS Code para uma experiência em tempo real.
+## 🚀 How to Run
 
-### Versão Console
-Certifique-se de ter o SDK do .NET instalado:
+### Web version
+
+Open `index.html` in any modern browser or use the Live Server extension in VS Code for a real-time experience.
+
+### Console version
+
+Make sure the .NET SDK is installed:
+
 ```bash
 dotnet run
+```
