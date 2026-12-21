@@ -1,44 +1,55 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Enterprise Kanban Dashboard</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Nexus Academic | Rotina, ensino e pesquisa</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="enhancements.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="header">
-        <h1>Nexus Task<span class="pro-tag">PRO</span></h1>
-        <div id="current-date"></div>
-    </div>
+  <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Expandir menu" title="Expandir menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <a class="brand" href="#overview" aria-label="Nexus Academic, início"><span class="brand-mark">N</span><span>Nexus <strong>Academic</strong><small>Seu trabalho, conectado.</small></span></a>
+      <nav aria-label="Navegação principal" id="nav">
+        <button data-view="overview" class="active"><span class="nav-icon" aria-hidden="true">◫</span><span class="nav-label">Visão geral</span></button>
+        <button data-view="agenda"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Agenda</span></button>
+        <button data-view="board"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Tarefas</span></button>
+        <button data-view="teaching"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Ensino</span></button>
+        <button data-view="projects"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">Projetos</span></button>
+        <button data-view="application"><span class="nav-icon" aria-hidden="true">✧</span><span class="nav-label">Bolsa e evidências</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Dados salvos neste navegador</div>
+    </aside>
 
-    <div class="board">
-        <div class="column" id="col-todo" ondrop="drop(event)" ondragover="allowDrop(event)">
-            <div class="column-header">
-                <h3><i class="fas fa-list-ul"></i> A Fazer</h3>
-            </div>
-            <div class="input-card">
-                <input type="text" id="taskInput" placeholder="Nova tarefa...">
-                <select id="priorityInput">
-                    <option value="high">Alta</option>
-                    <option value="medium" selected>Média</option>
-                    <option value="low">Baixa</option>
-                </select>
-                <button onclick="addTask()"><i class="fas fa-plus"></i></button>
-            </div>
-            <div class="task-list" id="todo"></div>
-        </div>
+    <main class="main" id="main">
+      <header class="topbar"><div><div class="eyebrow">ESPAÇO DE TRABALHO PESSOAL</div><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><label class="language-label">Idioma <select id="language" aria-label="Idioma da interface"><option value="pt-BR">Português</option><option value="en">English</option></select></label><span id="today"></span></div></header>
 
-        <div class="column" id="col-doing" ondrop="drop(event)" ondragover="allowDrop(event)">
-            <div class="column-header"><h3><i class="fas fa-sync-alt"></i> Em Andamento</h3></div>
-            <div class="task-list" id="doing"></div>
-        </div>
+      <section class="view active" id="overview" aria-labelledby="page-title">
+        <div class="hero"><div><span class="pill">DO PLANO À EVIDÊNCIA</span><h2>Organize o que você faz.<br><em>Mostre o que você constrói.</em></h2><p>Uma visão única para sua rotina, aulas, projetos de computação e candidatura acadêmica.</p></div><div class="hero-graphic" aria-hidden="true"><span>Rotina</span><span>Ensino</span><span>Pesquisa</span><b>Impacto</b></div></div>
+        <div class="stats" id="stats"></div>
+        <div class="grid two"><section class="panel"><div class="panel-head"><h2>Próximos passos</h2><button data-go="agenda" class="text-button">Ver agenda →</button></div><div id="upcoming"></div></section><section class="panel"><div class="panel-head"><h2>Projetos em foco</h2><button data-go="projects" class="text-button">Ver projetos →</button></div><div id="project-focus"></div></section></div>
+        <section class="panel flow"><div class="panel-head"><h2>Como tudo se conecta</h2></div><div class="flow-items"><div><strong>1. Planeje</strong><span>Tarefas e datas para sua semana.</span></div><div><strong>2. Execute</strong><span>Aulas e projetos com entregas claras.</span></div><div><strong>3. Registre</strong><span>Resultados e aprendizados verificáveis.</span></div><div><strong>4. Apresente</strong><span>Use o resumo como apoio ao CV e à bolsa.</span></div></div></section>
+      </section>
 
-        <div class="column" id="col-done" ondrop="drop(event)" ondragover="allowDrop(event)">
-            <div class="column-header"><h3><i class="fas fa-check-circle"></i> Concluído</h3></div>
-            <div class="task-list" id="done"></div>
-        </div>
-    </div>
-    <script src="script.js"></script>
+      <section class="view" id="agenda"><div class="section-intro"><div><h2>Agenda</h2><p>Aulas, prazos, estudo e entregas em uma linha do tempo.</p></div><button class="secondary" data-new="lesson">+ Planejar aula</button></div><div class="grid two"><div class="panel"><div class="panel-head"><h2>Próximos 7 dias</h2></div><div id="week-agenda"></div></div><div class="panel"><div class="panel-head"><h2>Depois</h2></div><div id="later-agenda"></div></div></div><div class="panel"><div class="panel-head"><h2>Pendências vencidas</h2></div><div id="overdue-agenda"></div></div></section>
+
+      <section class="view" id="board"><div class="section-intro"><div><h2>Tarefas</h2><p>As tarefas continuam no coração do Nexus, agora conectadas a uma área e a uma data.</p></div><button class="secondary" data-new="task">+ Nova tarefa</button></div><div class="filters"><label>Área <select id="area-filter"><option value="all">Todas</option><option value="routine">Rotina</option><option value="teaching">Ensino</option><option value="project">Projetos</option><option value="application">Bolsa</option></select></label></div><div class="kanban" id="kanban"></div></section>
+
+      <section class="view" id="teaching"><div class="section-intro"><div><h2>Ensino</h2><p>Planeje aulas e registre o que funcionou para as próximas turmas.</p></div><button class="secondary" data-new="lesson">+ Planejar aula</button></div><div class="panel" id="lessons"></div></section>
+
+      <section class="view" id="projects"><div class="section-intro"><div><h2>Projetos</h2><p>Conecte pesquisa, desenvolvimento e entregas concretas.</p></div><button class="secondary" data-new="project">+ Novo projeto</button></div><div class="project-grid" id="projects-list"></div></section>
+
+      <section class="view" id="application"><div class="section-intro"><div><h2>Bolsa e evidências</h2><p>Transforme trabalho realizado em um histórico claro para seu CV, portfólio e candidatura.</p></div><button class="secondary" data-new="evidence">+ Registrar resultado</button></div><div class="grid two"><section class="panel"><div class="panel-head"><h2>Resultados registrados</h2></div><div id="evidence-list"></div></section><section class="panel"><div class="panel-head"><h2>Resumo para candidatura</h2></div><p class="helper">Texto gerado apenas com dados que você registrou. Revise antes de usar em uma candidatura.</p><div id="application-summary" class="summary-box"></div><button id="copy-summary" class="secondary">Copiar resumo</button></section></div><section class="panel backup"><div><h2>Seus dados</h2><p>Salvos localmente. Faça uma cópia para não perdê-los se limpar o navegador.</p></div><div class="backup-actions"><button id="export-data" class="secondary">Exportar JSON</button><label class="secondary file-label">Importar JSON<input type="file" id="import-data" accept="application/json,.json" hidden></label></div></section></section>
+    </main>
+  </div>
+
+  <dialog id="item-dialog"><form id="item-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow">NEXUS ACADEMIC</span><h2 id="dialog-title">Novo item</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Fechar">×</button></div><div id="form-fields"></div><div class="dialog-actions"><button type="button" class="secondary" id="delete-item" hidden>Excluir</button><button type="button" class="secondary" id="cancel-dialog">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

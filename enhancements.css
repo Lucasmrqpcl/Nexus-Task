@@ -1,0 +1,65 @@
+.language-label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:700}
+.language-label select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px;color:var(--ink)}
+.skip-link{position:fixed;z-index:30;top:-60px;left:12px;background:#fff;padding:10px;border-radius:8px}
+.skip-link:focus{top:10px}
+.proof-link{display:inline-block;margin-top:5px;color:var(--blue);font-size:12px;font-weight:700}
+.sync-error{color:#ffb5a9}
+.sidebar nav .nav-icon{display:inline-grid;place-items:center;min-width:20px;font-size:17px;line-height:1}
+.sidebar nav .nav-label{display:inline;line-height:1.2}
+@media(min-width:751px) and (max-width:1000px){
+  .sidebar{width:222px;padding:25px 13px}
+  .brand{margin:3px 5px 35px;font-size:18px}
+  .brand>span:last-child,.sidebar nav .nav-label,.sidebar-foot{display:block}
+  .sidebar nav button{justify-content:flex-start;font-size:14px;gap:10px;padding:12px 10px}
+  .main{width:calc(100% - 222px);padding:25px 24px 55px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.two,.project-grid{grid-template-columns:1fr}
+  .kanban{grid-template-columns:repeat(3,minmax(175px,1fr));gap:10px}
+}
+@media(max-width:750px){.top-actions{display:flex;flex-wrap:wrap;justify-content:flex-end}.top-actions #today{display:none}.language-label{font-size:0}.language-label select{font-size:12px}}
+@media(max-width:750px){
+  .sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;overflow:visible}
+  .sidebar nav button{justify-content:flex-start;white-space:normal;font-size:12px;padding:10px 8px;gap:7px;min-height:42px}
+  .sidebar nav .nav-label{display:inline}
+  .sidebar nav .nav-icon{min-width:17px;font-size:14px}
+  .section-intro{display:block}
+  .section-intro>.secondary{margin-top:13px}
+}
+
+/* Navigation starts compact and opens when the menu button is pressed. */
+.sidebar{width:76px;padding:20px 10px;overflow:hidden;transition:width .28s ease,padding .28s ease}
+.sidebar-toggle{display:grid;place-items:center;align-self:flex-start;width:44px;height:44px;margin:0 auto 18px;border:0;border-radius:11px;background:transparent;color:#e9f1fb}
+.sidebar-toggle:hover,.sidebar-toggle[aria-expanded="true"]{background:#273852}
+.menu-bars{display:grid;gap:5px}
+.menu-bars span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease,opacity .15s ease}
+.sidebar-toggle[aria-expanded="true"] .menu-bars span:first-child{transform:translateY(7px) rotate(45deg)}
+.sidebar-toggle[aria-expanded="true"] .menu-bars span:nth-child(2){opacity:0}
+.sidebar-toggle[aria-expanded="true"] .menu-bars span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.sidebar .brand,.sidebar nav{transition:opacity .18s ease,visibility 0s linear .18s}
+.sidebar:not(.is-expanded) .brand,.sidebar:not(.is-expanded) nav{opacity:0;visibility:hidden;pointer-events:none}
+.sidebar:not(.is-expanded) .sidebar-foot{display:none}
+.sidebar.is-expanded{width:250px;padding:20px 18px}
+.sidebar.is-expanded .sidebar-toggle{margin:0 0 18px 8px}
+.sidebar.is-expanded .brand{margin:0 11px 28px;opacity:1;visibility:visible;transition:opacity .18s ease .1s,visibility 0s}
+.sidebar.is-expanded nav{opacity:1;visibility:visible;transition:opacity .18s ease .1s,visibility 0s}
+.sidebar.is-expanded .brand>span:last-child,.sidebar.is-expanded nav .nav-label,.sidebar.is-expanded .sidebar-foot{display:block}
+.sidebar.is-expanded nav button{justify-content:flex-start;width:100%;height:auto;min-height:48px;padding:12px 14px;margin:0;font-size:14px;gap:13px}
+.main{width:calc(100% - 76px);min-width:0;transition:width .28s ease}
+.sidebar.is-expanded + .main{width:calc(100% - 250px)}
+@media(min-width:751px) and (max-width:1000px){
+  .sidebar.is-expanded{width:222px;padding:20px 13px}
+  .sidebar.is-expanded + .main{width:calc(100% - 222px)}
+}
+@media(max-width:750px){
+  .sidebar,.sidebar.is-expanded{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"toggle brand" "nav nav";align-items:center;gap:0 12px;width:100%;height:auto;padding:12px;overflow:visible;transition:none}
+  .sidebar-toggle,.sidebar.is-expanded .sidebar-toggle{grid-area:toggle;margin:0}
+  .sidebar .brand,.sidebar:not(.is-expanded) .brand,.sidebar.is-expanded .brand{grid-area:brand;margin:0}
+  .sidebar:not(.is-expanded) .brand{opacity:1;visibility:visible;pointer-events:auto}
+  .sidebar:not(.is-expanded) .brand>span:last-child{display:block}
+  .sidebar nav,.sidebar.is-expanded nav{grid-area:nav;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;max-height:0;opacity:0;transform:translateY(-8px);overflow:hidden;visibility:hidden;transition:max-height .28s ease,opacity .2s ease,transform .28s ease,margin-top .28s ease,visibility 0s linear .28s}
+  .sidebar.is-expanded nav{max-height:400px;margin-top:12px;opacity:1;transform:none;visibility:visible;transition:max-height .28s ease,opacity .2s ease,transform .28s ease,margin-top .28s ease,visibility 0s}
+  .sidebar.is-expanded nav button{min-height:44px;padding:9px 10px;font-size:13px;gap:8px}
+  .sidebar-foot{display:none!important}
+  .main,.sidebar.is-expanded + .main{width:100%;transition:none}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.main,.sidebar .brand,.sidebar nav,.menu-bars span{transition:none!important}}
